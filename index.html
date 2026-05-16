@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Luna Dresses — Find Your Perfect Dress</title>
+    <meta name="description" content="A modern boutique for beautiful dresses. Shop casual, cocktail, and evening styles with fast checkout.">
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#" class="logo" aria-label="Luna Dresses home">Luna<span>Dress</span></a>
+        <nav class="nav">
+          <a href="#collections">Collections</a>
+          <a href="#products">Shop</a>
+          <a href="#about">About</a>
+          <button class="icon-button" id="openCart" aria-label="Open cart">
+            <span class="cart-icon" aria-hidden="true">🛍️</span>
+            <span class="cart-count" id="cartCount">0</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-inner">
+          <div class="hero-copy">
+            <h1>Find Your Perfect Dress</h1>
+            <p>From breezy daywear to elegant evenings, discover styles made to fit your life — and your calendar.</p>
+            <form id="searchForm" class="search">
+              <input id="searchInput" type="search" placeholder="Search dresses, e.g. 'summer' or 'evening'" aria-label="Search products" />
+              <button type="submit" class="btn primary">Search</button>
+            </form>
+          </div>
+          <div class="hero-media">
+            <div class="hero-card">
+              <img src="https://picsum.photos/id/1069/800/1000" alt="Woman wearing a flowing summer dress" />
+            </div>
+            <div class="hero-badges">
+              <div class="badge">Free returns</div>
+              <div class="badge">New arrivals weekly</div>
+              <div class="badge">Over 2k 5★ reviews</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="collections" class="collections">
+        <div class="container">
+          <h2>Featured Collections</h2>
+          <div class="collection-grid">
+            <a class="collection-card" data-collection="Summer" href="#products" aria-label="Shop Summer collection">
+              <img src="https://picsum.photos/id/1011/800/600" alt="Summer collection" />
+              <div class="overlay">Summer</div>
+            </a>
+            <a class="collection-card" data-collection="Evening" href="#products" aria-label="Shop Evening collection">
+              <img src="https://picsum.photos/id/1005/800/600" alt="Evening collection" />
+              <div class="overlay">Evening</div>
+            </a>
+            <a class="collection-card" data-collection="Casual" href="#products" aria-label="Shop Casual collection">
+              <img src="https://picsum.photos/id/1027/800/600" alt="Casual collection" />
+              <div class="overlay">Casual</div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="filters">
+        <div class="container filters-inner">
+          <div class="filter-group">
+            <label for="category">Category</label>
+            <select id="category">
+              <option value="all">All</option>
+              <option>Summer</option>
+              <option>Evening</option>
+              <option>Cocktail</option>
+              <option>Casual</option>
+              <option>Work</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <span class="filter-label">Size</span>
+            <div class="chip-group" id="sizeChips" aria-label="Filter by size" role="group"></div>
+          </div>
+
+          <div class="filter-group">
+            <span class="filter-label">Color</span>
+            <div class="swatch-group" id="colorSwatches" aria-label="Filter by color" role="group"></div>
+          </div>
+
+          <div class="filter-group">
+            <label for="priceRange">Max Price: <span id="priceValue"></span></label>
+            <input id="priceRange" type="range" min="30" max="300" step="10" value="300" />
+          </div>
+
+          <div class="filter-group">
+            <label for="sortBy">Sort</label>
+            <select id="sortBy">
+              <option value="popular">Most popular</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="new">Newest</option>
+            </select>
+          </div>
+
+          <button class="btn ghost" id="clearFilters">Clear</button>
+        </div>
+      </section>
+
+      <section id="products" class="products">
+        <div class="container">
+          <h2>Shop Dresses</h2>
+          <div id="productGrid" class="product-grid" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="newsletter">
+        <div class="container newsletter-inner">
+          <h3>Join our newsletter</h3>
+          <p>Get early access to new arrivals, plus exclusive offers.</p>
+          <form id="newsletterForm" class="newsletter-form">
+            <input type="email" id="newsletterEmail" placeholder="you@example.com" aria-label="Email address" required />
+            <button type="submit" class="btn primary">Subscribe</button>
+          </form>
+          <div id="newsletterMsg" class="note" role="status" aria-live="polite"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="about" class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <div class="logo">Luna<span>Dress</span></div>
+          <p>Beautiful dresses, thoughtfully made. Designed to be worn and loved for seasons to come.</p>
+        </div>
+        <div>
+          <h4>Support</h4>
+          <ul>
+            <li><a href="#">Shipping & returns</a></li>
+            <li><a href="#">Size guide</a></li>
+            <li><a href="#">Contact us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Sustainability</a></li>
+            <li><a href="#">Careers</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="container">
+          <p>© <span id="year"></span> LunaDress. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <aside id="cartDrawer" class="cart-drawer" aria-hidden="true" aria-labelledby="cartTitle" role="dialog">
+      <div class="cart-panel">
+        <div class="cart-header">
+          <h3 id="cartTitle">Your Cart</h3>
+          <button class="icon-button" id="closeCart" aria-label="Close cart">✕</button>
+        </div>
+        <div id="cartItems" class="cart-items"></div>
+        <div class="cart-footer">
+          <div class="summary">
+            <span>Subtotal</span>
+            <strong id="cartTotal">$0.00</strong>
+          </div>
+          <button id="checkoutBtn" class="btn primary full">Checkout</button>
+        </div>
+      </div>
+      <div class="cart-backdrop" id="cartBackdrop" tabindex="-1" aria-hidden="true"></div>
+    </aside>
+
+    <script src="script.js" defer></script>
+  </body>
+  </html>
